@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartita 💌</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to bottom right, #e0f7ff, #cce7ff, #f0faff);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    .letter {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 80, 255, 0.2);
+        width: 90%;
+        max-width: 500px;
+        text-align: left;
+        font-size: 1.2em;
+        line-height: 1.6;
+        position: relative;
+        z-index: 10;
+    }
+    .letter h1 {
+        color: #0066cc;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        pointer-events: none;
+        animation: explode 800ms ease-out forwards;
+    }
+    @keyframes explode {
+        0% { transform: translate(0, 0) scale(1); opacity: 1; }
+        100% { transform: var(--translate) scale(1.5); opacity: 0; }
+    }
+    #startBtn {
+        display: block;
+        margin: 20px auto 0;
+        padding: 10px 20px;
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    #startBtn:hover {
+        transform: scale(1.05);
+        background-color: #004c99;
+    }
+</style>
+</head>
+<body>
+
+<div class="letter">
+    <h1>💌 Para Valeria 💌</h1>
+    <p id="text"></p>
+    <button id="startBtn" onclick="startLetter()">✨ Leer carta ✨</button>
+</div>
+
+<script>
+const letterText = `Querida Valeria,
+Desde que llegaste a mi vida, todo tiene más color, más luz y más sentido. 
+Tu sonrisa ilumina mis días y tu mirada me da paz. 
+Eres la persona que me inspira a ser mejor cada día, 
+y aunque las palabras no bastan para describir lo que siento, 
+quiero que sepas que mi corazón late más fuerte solo por ti.
+Gracias por existir y por regalarme tu tiempo, tu cariño y tu amor.
+Te quiero más de lo que las estrellas quieren al cielo. 💙`;
+
+let i = 0;
+let speed = 50;
+
+function startLetter() {
+    document.getElementById("startBtn").style.display = "none";
+    typeWriter();
+}
+
+function typeWriter() {
+    if (i < letterText.length) {
+        document.getElementById("text").textContent += letterText.charAt(i);
+        i++;
+        if (Math.random() < 0.3) createExplosion(window.innerWidth / 2, window.innerHeight / 2);
+        setTimeout(typeWriter, speed);
+    }
+}
+
+function createExplosion(x, y) {
+    const numHearts = 8; // cantidad de corazones por explosión
+    for (let j = 0; j < numHearts; j++) {
+        const heart = document.createElement("div");
+        heart.textContent = "💙";
+        heart.className = "heart";
+        const angle = (j / numHearts) * (2 * Math.PI);
+        const distance = 80 + Math.random() * 40; // distancia aleatoria
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        heart.style.setProperty("--translate", `translate(${dx}px, ${dy}px)`);
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 800);
+    }
+}
+
+// Evento para que cada clic sea una explosión de corazones
+document.body.addEventListener("click", (e) => {
+    if (e.target.tagName !== "BUTTON") {
+        createExplosion(e.clientX, e.clientY);
+    }
+});
+</script>
+
+</body>
+</html>
